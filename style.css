@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+:root {
+    --bg-light: #f9fafb;
+    --bg-dark: #111827;
+    --card-light: #ffffff;
+    --card-dark: #1f2937;
+    --text-light: #1f2937;
+    --text-dark: #f9fafb;
+    --accent-color: #3b82f6;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dark body {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+.chat-container, .resume-preview-container {
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.dark .card { background-color: var(--card-dark); border-color: #374151; }
+.dark .chat-bubble-user { background-color: #3b82f6; }
+.dark .chat-bubble-ai { background-color: #374151; }
+
+/* Scrollbar */
+.custom-scrollbar::-webkit-scrollbar { display: none; }
+.custom-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* PDF preview */
+#resume-output { padding: 24px; max-width: 8.5in; min-height: 11in; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+
+/* Chat animation */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.chat-animated { animation: fadeInUp 0.3s ease-out; }
+
+/* Toggle animation */
+.toggle-icon-animated { transition: transform 0.3s ease-in-out; }
